@@ -218,7 +218,7 @@ its complete corresponding source:
   (with Dolphin / RecompCore and its pinned submodules, see its PROVENANCE.md);
 - DolRecomp: {dr_url} at commit {dr_commit}.
 The project's patches are applied to these upstream commits by scripts/build.py and
-scripts/apply_tool_fixes.py; README.md and docs/START_HERE.md describe the build.
+scripts/apply_tool_fixes.py; README.md and docs/BUILDING.md describe the build.
 
 The Visual C++ runtime DLLs next to moderngekko-run.exe are Microsoft redistributable files
 (Visual Studio 2022, version {crt_version}).

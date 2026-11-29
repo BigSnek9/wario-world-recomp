@@ -19,8 +19,8 @@ is read on the first frame of the next session:
 - controls: GameCube-layout defaults for Xbox / DualShock, rebinding (Dolphin GCPad expressions),
   rumble on/off and strength
 - volume: master (Dolphin), music, sound effects and "mute pause menu music" (game module
-  exports wario_audio_*, docs/engine/AUDIO.md); cheats: jump height, walk through walls,
-  super punches, unlock all stages, mark all collectables (wario_cheat_*, docs/modding/CHEATS.md);
+  exports wario_audio_*); cheats: jump height, walk through walls,
+  super punches, unlock all stages, mark all collectables (wario_cheat_*);
   quit
 - System: "Save bug report snapshot" (also F12: savestate + screenshot through the runner's
   automation commands), UI style, menu size, graphics backend (saved for the starter; "Restart now" leaves a

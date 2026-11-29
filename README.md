@@ -84,9 +84,8 @@ only to `data\launcher.log`).
 
 ## Building from source
 
-Players don't need this: the release zip is all you need. For developers, manual
-build steps are in [docs/START_HERE.md](docs/START_HERE.md) and making a release zip
-is in [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Players don't need this: the release zip is all you need. For developers, the build
+steps and how to make a release zip are in [docs/BUILDING.md](docs/BUILDING.md).
 
 Linux: there is no release zip yet, but the game builds and plays from source; see
 [docs/LINUX.md](docs/LINUX.md).
@@ -94,10 +93,8 @@ Linux: there is no release zip yet, but the game builds and plays from source; s
 ## Status
 
 - The full game has been played through on this build.
-- Known issues: [docs/progress/KNOWN_ISSUES.md](docs/progress/KNOWN_ISSUES.md).
-- Current status and test results:
-  [docs/progress/CURRENT_STATUS.md](docs/progress/CURRENT_STATUS.md).
-- All documentation: [docs/README.md](docs/README.md).
+- Known problems and requests are tracked in the
+  [issues](https://github.com/BigSnek9/wario-world-recomp/issues).
 
 Found a bug? Press **F12** where it happens and include the snapshot from
 `data\reports` in your report.

@@ -2,7 +2,7 @@
 
 Off unless MODERNGEKKO_WARIO_FPS is set (launcher option, default off). The
 guest still runs its fixed 59.94 Hz loop; only presentation changes, so game
-logic, input and audio are untouched (docs/modding/FPS_UNLOCK.md).
+logic, input and audio are untouched.
 
 How it works (video thread):
 1. Every GPU command of a frame is recorded (same rule as Dolphin's FIFO

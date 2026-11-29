@@ -86,7 +86,7 @@ write_changed(destination / "rel_metadata.c", emit(models))
 # The diagnostic bundle instruments every actual instruction comment, including
 # counted-loop copies. The clean bundle copies chunks unchanged.
 sites = 0
-# Optional widescreen support (docs/modding/WIDESCREEN_SUPPORT.md WS-005/WS-006):
+# Optional widescreen support (WS-005/WS-006):
 # the x coordinates (+-320) of the full-screen quad draws (fades/overlays)
 # read the exported module variable wario_fullscreen_half_width instead of a
 # constant. It is 320 unless the runtime's aspect adapter widens it, so the
@@ -102,7 +102,7 @@ FULLSCREEN_QUAD_X = (0x80062C3C, 0x80062C50, 0x800708C8, 0x800708DC, 0x800728B0,
 quad_sites = 0
 
 
-# FPS object tagging (docs/modding/FPS_UNLOCK.md, "game-level interpolation"). The engine
+# FPS object tagging (game-level interpolation, scripts/tool_fix_wario_fps.py). The engine
 # draws every model through one matrix stack (object at [0x801FDA38]: +4 base of 0x30-byte
 # matrices, +8 top index). Its methods get an entry hook that keeps a shadow identity per stack
 # level (wario_mtx_hook in module_export.c):
@@ -147,7 +147,7 @@ def widen_fullscreen_quads(text):
     return text
 
 
-# WS-003 (docs/engine/WIDESCREEN.md): edge-anchored HUD x positions. The extra
+# WS-003: edge-anchored HUD x positions. The extra
 # half width of the widened 2D ortho (WARIO_HUD_DX = wario_fullscreen_half_width
 # - 320; 0 in 4:3, so the default build computes exactly the original values)
 # moves left-anchored elements left and right-anchored ones right. Applied where
@@ -346,7 +346,7 @@ static inline void wario_book_scissor(CPUState* ctx) {
 }"""
 hud_sites = 0
 
-# Audio mixer (docs/engine/AUDIO.md AU-001..AU-006): per-category volume for the
+# Audio mixer (AU-001..AU-006): per-category volume for the
 # runtime menu, read from exported module variables (100 = original, 0 = silent).
 #   Music: every BGM is a MusyX stream (BGM/*.dsp L/R pairs, three slots of the
 #     sound manager [0x801FDB08]); the stream object's mix method fn_80056FE8
@@ -430,7 +430,7 @@ def anchor_hud_edges(text):
 
 
 
-# ---- CHEAT_SITES: cheats (docs/modding/CHEATS.md, docs/engine/PHYSICS.md G-0010..G-0015) ----
+# ---- CHEAT_SITES: cheats (G-0010..G-0015) ----
 # Every hook calls a small module function that returns at once while its exported
 # wario_cheat_* variable is 0 (the default), so with all cheats off the module computes
 # exactly what the stock module does. Each entry inserts one call at the start of the
@@ -501,7 +501,7 @@ def widen_fullscreen_quads(text):  # chunk transform used by the loop below, plu
 
 
 CHEAT_GLUE = r'''
-/* ---- Cheats (scripts/build_rel_bundle.py CHEAT_SITES; docs/modding/CHEATS.md) ----
+/* ---- Cheats (scripts/build_rel_bundle.py CHEAT_SITES) ----
    All variables are inert at 0. The in-game menu writes them; the module reads them at
    logic time from the game's own CPU thread. */
 WARIO_REL_EXPORT volatile s32 wario_cheat_noclip = 0;        /* 1: Wario walks through walls */
@@ -978,7 +978,7 @@ void wario_mtx_hook(CPUState* ctx, int kind) {
     }
     }
 }
-/* Audio mixer (AUDIO_SITES above; docs/engine/AUDIO.md). Percent of the original volume,
+/* Audio mixer (AUDIO_SITES above). Percent of the original volume,
    0..100; 100 everywhere (and mute 0) is the original game and writes nothing. */
 WARIO_REL_EXPORT volatile s32 wario_audio_music = 100;
 WARIO_REL_EXPORT volatile s32 wario_audio_sfx = 100;
@@ -1093,7 +1093,7 @@ void wario_audio_tick(CPUState* ctx) {
 }
 JOURNAL_GLOBALS
 '''
-# AU-005 voice clips: SFX ids whose samples are Wario's recorded voice (docs/engine/AUDIO.md).
+# AU-005 voice clips: SFX ids whose samples are Wario's recorded voice.
 VOICE_FIDS = ()
 _voice_bits = [0] * 32
 for _fid in VOICE_FIDS:

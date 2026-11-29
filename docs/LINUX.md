@@ -59,8 +59,7 @@ python3 scripts/smoke_boot.py --module build/module-full-vectors-clang/gGWWE01_r
 ## Not available on Linux yet
 
 - The release starter (WarioWorldRecomp.exe) and the release zip.
-- Clang PGO module builds (`--pgo-generate` / `--pgo-use` use clang-cl flags) and
-  `scripts/build_instrumented.py`.
+- Clang PGO module builds (`--pgo-generate` / `--pgo-use` use clang-cl flags).
 - The menu's "Extract all textures", "Open extracted textures", "Open HD texture folder" and
   "Open last log" buttons (they start Windows processes) and the graphics backend choice.
 - "Auto" frame rate reads the monitor's refresh rate through Windows calls; on Linux it
