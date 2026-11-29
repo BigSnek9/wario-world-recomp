@@ -1,130 +1,120 @@
 # Wario World Recomp
 
-**Wario World** (Nintendo GameCube, 2003) as a native Windows PC game.
+Wario World (GameCube, 2003) running as a real Windows PC game, with widescreen, high frame
+rates, HDR and a few other extras.
 
-This is a *static recompilation*: the game's own code was translated into C and
-compiled for the PC, running on a GameCube-compatible runtime based on Dolphin. It
-plays the whole game, start to finish, and adds optional enhancements such as high
-frame rates, widescreen and HDR.
+It's a recompilation: the game's own code was translated to C and compiled for PC, and it
+runs on a runtime built from the Dolphin emulator. The whole game is playable start to
+finish.
 
-**Made entirely by Claude** (Anthropic's AI), working autonomously at the project
-owner's direction: the recompilation, runtime fixes, enhancements, tools, tests and
-these docs.
+**This was coded by Claude.** I'm not a programmer. I told Claude (Anthropic's AI) what I
+wanted, tested it, and it wrote all of the code. I made it for myself and shared it because
+it turned out well.
 
-![Wario World at 32:9: the view widens and the HUD sits at the screen edges](docs/images/widescreen-32x9.webp)
+![Wario World at 32:9](docs/images/widescreen-32x9.webp)
 
-> **You need your own copy of the game.** No game files are included. You need a
-> plain `.iso` dump of the **USA disc (GWWE01, revision 0)**; other regions and
-> revisions are not supported. The game checks the disc before using it.
+## Before you start
 
-> **Windows only.** Windows 10 or 11 (64-bit), the only system it has been built and
-> tested on.
+- **You need your own copy of the game.** No game files are included. It needs an `.iso` of
+  the **USA version** (GWWE01, revision 0). Other regions don't work yet.
+- **Windows 10 or 11 only.** There's no Linux download, but it can be built from source on
+  Linux: see [docs/LINUX.md](docs/LINUX.md).
 
-## Quick start
+## How to play
 
-1. Download `WarioWorldRecomp-vX.Y.zip` from the
-   [Releases](https://github.com/BigSnek9/wario-world-recomp/releases) page (about 46 MB).
-2. Unzip it into a folder you own (your Desktop or Documents, not Program Files).
-3. Double-click **`WarioWorldRecomp.exe`** and pick your `.iso`.
+1. Download the zip from [Releases](https://github.com/BigSnek9/wario-world-recomp/releases)
+   (about 46 MB).
+2. Unzip it somewhere like your Desktop or Documents (not Program Files).
+3. Run **`WarioWorldRecomp.exe`** and pick your `.iso`.
 
-The first time, it checks the disc and copies the game files next to the exe, which
-takes a few seconds. After that it starts straight away. Nothing else needs installing.
+The first run checks your disc and copies the game files next to the exe, which takes a few
+seconds. After that it just starts. Nothing else to install.
 
-To update, unzip a new version over the old folder. Your saves and settings in
-`user\` are kept.
+To update, unzip the new version over the old folder. Your saves are kept.
 
-## Enhancements
+## What's added
 
-Open the in-game menu with **Back** on the controller or **Tab** on the keyboard.
-Options apply straight away. Out of the box the picture fills your screen at its
-resolution and shape; the game itself plays exactly like the original, and
-every enhancement can be switched off for the original 4:3 look.
+Press **Back** on a controller or **Tab** on the keyboard to open the menu in game.
+Everything applies straight away, and everything can be turned off if you want the original
+4:3 look.
 
-![The in-game menu over the game, with display, HDR, motion and audio settings](docs/images/in-game-menu.webp)
+![The in-game menu](docs/images/in-game-menu.webp)
 
-| Feature | What you get |
+| Setting | What it does |
 |---|---|
-| **Frame rate** | 60, 120, 180 or 240 FPS, or match your monitor. The extra frames come from the game's own camera and object positions, not from guessing between pictures, and are paced to your display. |
-| **Widescreen** | Any aspect ratio (16:9, 16:10, 21:9, 32:9). You see more of the world instead of a stretched picture; the HUD moves to the screen edges and menus, speech boxes and the pause book keep their shape. |
-| **Resolution** | Up to 8x the original, or match your window or monitor (4K and above). |
-| **HDR** | On Vulkan, with paper white, peak brightness, white level, contrast, saturation, vibrance and menu brightness, each with a reset. |
-| **HD textures** | Texture packs load in the background without stutter. |
-| **Audio** | Master, music and sound-effect volume, and an option to mute the pause-menu music. |
-| **Controls** | Xbox and PlayStation pads and keyboard out of the box, with buttons where they sit on a GameCube pad. Rebind any button; rumble on/off and strength. |
-| **Cheats** | Jump height, walk through walls, super punches, unlock all stages, collect everything. The last two are permanent once you save. |
-| **Performance mode** | Runs the graphics on their own thread for slower PCs (takes effect after a restart). |
-| **Other** | OpenGL or Vulkan, fullscreen (F11 / Alt+Enter), menu themes and size, and **F12** saves a bug-report snapshot to `data\reports`. |
+| **Frame rate** | 60, 120, 180 or 240 FPS. The extra frames are built from the game's real camera and object positions, not guessed from the picture. |
+| **Widescreen** | Any shape of screen: 16:9, 16:10, 21:9, 32:9. You see more of the level instead of a stretched picture, and the HUD moves to the edges. |
+| **Resolution** | Up to 8x the original, or match your screen (4K and up). |
+| **HDR** | On Vulkan, with brightness and colour controls. |
+| **HD textures** | Texture packs are supported. |
+| **Audio** | Separate volume for music and sound effects, and you can mute the pause-menu music. |
+| **Controls** | Xbox and PlayStation pads and keyboard work out of the box. Rebind anything; rumble is supported. |
+| **Cheats** | Jump height, walk through walls, super punches, unlock all stages, collect everything. Those last two are permanent once you save. |
+| **Performance mode** | For slower PCs. Needs a restart. |
+
+Also: OpenGL or Vulkan, fullscreen with F11, and F12 saves a bug-report snapshot.
+
+**If the game runs slow:** lower Resolution and Frame rate in the menu first, then try
+Performance mode. High frame rates are the heaviest setting.
 
 ## Controls
 
-| GameCube | Xbox | PlayStation | Keyboard | In the game |
+Buttons sit where they are on a GameCube pad.
+
+| GameCube | Xbox | PlayStation | Keyboard | Does |
 |---|---|---|---|---|
 | A | A | Cross | X | Jump |
 | B | X | Square | Z | Punch, grab, throw |
 | R | RT | R2 | W | Dash, ground pound, piledriver |
-| L / Z | LT / RB | L2 / R1 | Q / D | Hyper Suction (pull in coins) |
+| L / Z | LT / RB | L2 / R1 | Q / D | Suck in coins |
 | Control Stick | Left stick | Left stick | Arrows | Move |
 | C Stick | Right stick | Right stick | I J K L | Camera |
-| Start | Menu | Options | Enter | Pause book |
+| Start | Menu | Options | Enter | Pause |
 
-The game's Yes/No prompts use the stick, not the D-pad. Full details:
-[docs/CONTROLS.md](docs/CONTROLS.md).
+Yes/No prompts use the stick, not the D-pad. More in [docs/CONTROLS.md](docs/CONTROLS.md).
 
-## Your files
+## Where your stuff is
 
-Everything stays in the folder you unzipped to:
+Everything stays in the folder you unzipped:
 
 - `game\` the files copied from your disc
-- `user\` saves, settings and HD texture packs (`user\Load\Textures\GWWE01`)
-- `data\` logs and F12 bug-report snapshots
+- `user\` saves and settings. HD texture packs go in `user\Load\Textures\GWWE01`
+- `data\` logs and bug-report snapshots
 
-To set up from the command line without a dialog:
-`WarioWorldRecomp.exe --iso <your.iso> --setup-only` (add `--quiet` to write errors
-only to `data\launcher.log`).
+## Found a bug?
 
-## Building from source
+Press **F12** where it happens, then open an
+[issue](https://github.com/BigSnek9/wario-world-recomp/issues) and attach the snapshot from
+`data\reports`. I only have my own PC to test on, so details about yours help a lot.
 
-Players don't need this: the release zip is all you need. For developers, the build
-steps and how to make a release zip are in [docs/BUILDING.md](docs/BUILDING.md).
+## Building it yourself
 
-Linux: there is no release zip yet, but the game builds and plays from source; see
-[docs/LINUX.md](docs/LINUX.md).
+You don't need to: the zip is ready to play. If you want to anyway, see
+[docs/BUILDING.md](docs/BUILDING.md).
 
-## Status
+## Credits
 
-- The full game has been played through on this build.
-- Known problems and requests are tracked in the
-  [issues](https://github.com/BigSnek9/wario-world-recomp/issues).
+This only exists because of other people's work:
 
-Found a bug? Press **F12** where it happens and include the snapshot from
-`data\reports` in your report.
-
-## Credits and licences
-
-This project stands on a lot of other people's work. Thank you to:
-
-- **[DolRecomp](https://github.com/ExpansionPak/DolRecomp)** (GPLv3), the GameCube
-  static recompiler that translates the game's code to C.
-- **[ModernGekko](https://github.com/ExpansionPak/ModernGekko)** (GPLv3), the runtime
-  the recompiled game runs on.
-- **[Dolphin](https://dolphin-emu.org/)** (GPLv2 or later), the GameCube and Wii
-  emulator that ModernGekko is built from: its graphics, audio, input and hardware
-  code does most of the heavy lifting here. Huge thanks to the Dolphin team and
-  contributors.
-- The libraries bundled with Dolphin and compiled into the runtime, including
-  SDL, Dear ImGui, cubeb, glslang, SPIRV-Cross, Vulkan-Headers,
-  VulkanMemoryAllocator, fmt, zstd, zlib-ng, lz4, xxHash, mbedTLS, libspng, curl,
-  pugixml and others. Every one is listed, with its full licence text, in the release
-  zip's `LICENSES\` folder.
+- **[DolRecomp](https://github.com/ExpansionPak/DolRecomp)**, the recompiler that turns the
+  game's code into C.
+- **[ModernGekko](https://github.com/ExpansionPak/ModernGekko)**, the runtime the game runs
+  on.
+- **[Dolphin](https://dolphin-emu.org/)**, the emulator ModernGekko is built from. Its
+  graphics, audio and input code does most of the heavy lifting here. Huge thanks to the
+  Dolphin team.
+- The libraries Dolphin uses (SDL, Dear ImGui and many more). They're all listed with their
+  licences in the zip's `LICENSES\` folder.
 - [decomp-toolkit](https://github.com/encounter/decomp-toolkit) and
-  [Ghidra](https://ghidra-sre.org/) for analysing the game during development (not
-  shipped).
+  [Ghidra](https://ghidra-sre.org/), used to study the game during development.
+- Everyone who has sent bug reports and pull requests.
 
-This project's own scripts and patches are GPLv3 ([LICENSE](LICENSE)). The release
-zip contains GPL software; its complete source is this repository plus the pinned
-upstream commits named in the zip's `SOURCE.txt` (also attached to each release as
-`-source.zip`).
+## Legal
+
+The code in this repository is GPLv3 ([LICENSE](LICENSE)). The release zip contains GPL
+software; its source is this repository plus the upstream versions named in the zip's
+`SOURCE.txt`.
 
 Wario World is © Nintendo. This is an unofficial fan project, not affiliated with or
-endorsed by Nintendo. Neither this repository nor the release zip contains any game
-files: the graphics, sound and data all come from your own disc.
+endorsed by Nintendo. No game files are in this repository or in the zip: the graphics,
+sound and data all come from your own disc.
