@@ -7,7 +7,7 @@ It's a recompilation: the game's own code was translated to C and compiled for P
 runs on a runtime built from the Dolphin emulator. The whole game is playable start to
 finish.
 
-**This was coded by Claude.** I'm not a programmer. I told Claude (Anthropic's AI) what I
+**This was coded by Claude.** I'm not a programmer. I told Claude (Fable & Opus 5.5)what I
 wanted, tested it, and it wrote all of the code. I made it for myself and shared it because
 it turned out well.
 
