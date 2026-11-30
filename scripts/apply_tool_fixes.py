@@ -1,7 +1,39 @@
-"""Apply narrowly scoped, idempotent fixes to pinned upstream tool sources."""
+"""Apply this project's fixes to the pinned upstream tool sources.
+
+Every run first puts the upstream files it changed back to their pinned text and then applies
+all fixes again, so fixes may build on each other and a changed fix never meets a half-patched
+tree. Files that end up with the same content keep their timestamp (no needless rebuilds).
+"""
+import os
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+UPSTREAM = ("third_party/DolRecomp", "third_party/ModernGekko", "third_party/ModernGekko/vendor/dolphin",
+            "third_party/ModernGekko/vendor/dolphin/DolRecomp")
+
+
+def reset_sources():
+    """Restore every modified upstream file; returns {path: (content, mtime)} from before."""
+    before = {}
+    for name in UPSTREAM:
+        repo = ROOT / name
+        if not (repo / ".git").exists():
+            continue
+        changed = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", "-z", "--ignore-submodules=all"],
+                                 capture_output=True, check=True).stdout.decode("utf-8").split("\0")
+        changed = [path for path in changed if path and (repo / path).is_file()]
+        for path in changed:
+            before[repo / path] = ((repo / path).read_bytes(), (repo / path).stat().st_mtime_ns)
+        for start in range(0, len(changed), 50):
+            subprocess.run(["git", "-C", str(repo), "checkout", "--", *changed[start:start + 50]], check=True)
+    return before
+
+
+def keep_timestamps(before):
+    for path, (content, mtime) in before.items():
+        if path.read_bytes() == content:
+            os.utime(path, ns=(mtime, mtime))
 
 
 def replace(path, old, new):
@@ -180,6 +212,7 @@ def fix_diagnostic_coverage(runtime):
 
 
 def main():
+    before = reset_sources()
     fix_rel(ROOT / "third_party/DolRecomp")
     fix_windows_test(ROOT / "third_party/DolRecomp")
     runtime = ROOT / "third_party/ModernGekko"
@@ -197,11 +230,17 @@ def main():
     tool_fix_wario_aspect.apply(replace, runtime)
     import tool_fix_wario_fps
     tool_fix_wario_fps.apply(replace, runtime)
+    import tool_fix_wario_fps_shed  # after the FPS fix: patches its replay loop
+    tool_fix_wario_fps_shed.apply(replace, runtime)
     import tool_fix_hd_texture_streaming
     tool_fix_hd_texture_streaming.apply(replace, runtime)
     import tool_fix_wario_menu
     tool_fix_wario_menu.apply(replace, runtime)
     tool_fix_window_border.apply_late(replace, runtime)  # after the menu's WndProc additions
+    import tool_fix_menu_pad_poll  # after the menu fix: patches its ReadPads
+    tool_fix_menu_pad_poll.apply(replace, runtime)
+    import tool_fix_title_fps
+    tool_fix_title_fps.apply(replace, runtime)
     import tool_fix_wayland_resize
     tool_fix_wayland_resize.apply(replace, runtime)
     # Its bundled compiler is a separate pin; only fix code with a matching preimage.
@@ -463,6 +502,13 @@ def main():
     tool_fix_rel_scratch.apply(replace, core_dir)
     import tool_fix_native_spr
     tool_fix_native_spr.apply(replace, core_dir)
+    import tool_fix_rel_link_signature  # after the SPR fix: extends its shutdown line
+    tool_fix_rel_link_signature.apply(replace, core_dir)
+    import tool_fix_idle_skip  # after the REL link fix: extends its shutdown line
+    tool_fix_idle_skip.apply(replace, core_dir)
+    import tool_fix_fp_classify
+    tool_fix_fp_classify.apply(replace, runtime)
+    keep_timestamps(before)
     print("Tool fixes applied. Original game bytes were not changed.")
 
 

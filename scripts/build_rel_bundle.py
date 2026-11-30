@@ -20,6 +20,8 @@ parser.add_argument("--clang", action="store_true",
                          "~1.75x faster generated code than MSVC in measured gameplay). On Linux: clang from PATH "
                          "instead of the default C compiler")
 parser.add_argument("--clang-cl", default="C:/Program Files/LLVM/bin/clang-cl.exe")
+parser.add_argument("--lto", action="store_true",
+                    help="With --clang: link-time optimisation (lets the FP helpers inline into the generated code)")
 parser.add_argument("--pgo-generate", action="store_true",
                     help="With --clang: build an instrumented module (-fprofile-instr-generate) into module-<variant>-clang-pgogen")
 parser.add_argument("--pgo-use", help="With --clang: merged .profdata path relative to the Recomp folder (no spaces); "
@@ -1187,7 +1189,8 @@ if args.clang:
     linker = clang.with_name("lld-link.exe")
     configure = subprocess.list2cmdline(["cmake", "-S", str(template), "-B", str(build), "-G", "Ninja",
         "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_C_COMPILER=" + clang.as_posix(), "-DCMAKE_CXX_COMPILER=" + clang.as_posix(),
-        "-DCMAKE_LINKER=" + linker.as_posix(), "-DRECOMPCORE_MODULE_ENABLE_IPO=OFF", *pgo_flags(clang, build), *common])
+        "-DCMAKE_LINKER=" + linker.as_posix(),
+        "-DRECOMPCORE_MODULE_ENABLE_IPO=" + ("ON" if args.lto else "OFF"), *pgo_flags(clang, build), *common])
     compile_ = subprocess.list2cmdline(["cmake", "--build", str(build), "--parallel", str(args.jobs)])
     script = build.parent / (build.name + "-build.cmd")
     script.write_text(f'@echo off\r\ncall "{vcvars64()}" >nul 2>nul || exit /b 1\r\n'

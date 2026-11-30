@@ -28,7 +28,7 @@ python scripts/build.py tools --jobs 8
 python scripts/build.py extract --iso "C:\path\to\Wario World (USA).iso"
 python scripts/build.py translate --jobs 8
 python scripts/build.py module-main --jobs 8
-python scripts/build_rel_bundle.py --vectors --clean --clang --jobs 8
+python scripts/build_rel_bundle.py --vectors --clean --clang --lto --jobs 8
 ```
 
 What each step does:
@@ -69,10 +69,24 @@ from the disc. It writes the zip, a source zip and a file list to `dist/`.
 `test_release.py` unpacks the zip into a clean folder, sets it up from your disc and boots it
 hidden.
 
-The published releases use a profile-guided build of the module (`build_rel_bundle.py`
-`--pgo-generate`, then `--pgo-use <merged profile>`), which runs the game's code about a
-quarter faster than the plain `--clang` build. Without `--module`, `make_release.py` expects
-that build in `build/module-full-vectors-clang-pgo/`.
+The published releases use a profile-guided build of the module, which runs the game's code
+about a quarter faster than the plain build. To make one:
+
+```
+python scripts/build_rel_bundle.py --vectors --clean --clang --pgo-generate --jobs 8
+set LLVM_PROFILE_FILE=private\pgo\raw\%p.profraw
+```
+
+Then play, or run `scripts/smoke_boot.py` with `--module build/module-full-vectors-clang-pgogen/gGWWE01_recomp.dll`,
+through as many areas as you can (each run writes one `.profraw` file when the game closes), and:
+
+```
+llvm-profdata merge -o private/pgo/merged.profdata private/pgo/raw/*.profraw
+python scripts/build_rel_bundle.py --vectors --clean --clang --lto --pgo-use private/pgo/merged.profdata --jobs 8
+```
+
+That writes `build/module-full-vectors-clang-pgo/gGWWE01_recomp.dll`, which is what
+`make_release.py` packages when `--module` is not given.
 
 The runtime is GPL software: a public release must come with its source (this repository at
 the released commit, which the zip's `SOURCE.txt` names).
