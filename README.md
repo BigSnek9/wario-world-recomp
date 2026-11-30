@@ -8,7 +8,7 @@ runs on a runtime built from the Dolphin emulator. The whole game is playable st
 finish.
 
 **This was coded by Claude.** I'm not a programmer. I told Claude (Fable & Opus 5.5) what I
-wanted, tested it, and it wrote all of the code. I made it for myself and shared it because
+wanted, I tested it regularly, but it wrote all of the code. I had it made for myself and shared it because
 it turned out well.
 
 ![Wario World at 32:9](docs/images/widescreen-32x9.webp)
