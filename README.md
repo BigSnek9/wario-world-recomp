@@ -23,7 +23,7 @@ it turned out well.
 ## How to play
 
 1. Download the zip from [Releases](https://github.com/BigSnek9/wario-world-recomp/releases)
-   (about 46 MB).
+   (about 57 MB).
 2. Unzip it somewhere like your Desktop or Documents (not Program Files).
 3. Run **`WarioWorldRecomp.exe`** and pick your `.iso`.
 
